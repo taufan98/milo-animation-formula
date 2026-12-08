@@ -17,9 +17,12 @@ QC: freeze-frame each scene, check lock words, reject drift, re-render same seed
 """
 
 def main() -> None:
+    # Gate: the sealed scorer accepts UTF-8 text of 1 to 1000 chars only.
+    text = ENTRY.strip("\n")
+    assert 1 <= len(text) <= 1000, f"entry is {len(text)} chars, must be 1-1000"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(text + "\n")
 
 if __name__ == "__main__":
     main()
